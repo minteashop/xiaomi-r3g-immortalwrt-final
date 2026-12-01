@@ -1,0 +1,45 @@
+R3G Final Firmware Build
+========================
+Build date : 2026-12-01 10:49 CST
+Source     : ImmortalWrt v24.10.6 (5fa11a1) / kernel 6.6.133
+Target     : ramips/mt7621 / xiaomi_mi-router-3g
+Packages   : 261
+r3g-firmware: 24.10.6-r2
+Firmware   : ImmortalWrt 24.10.6 final
+
+Features:
+  - 4G module (option / AT / 3ginfo-lite)
+  - 4G USB WAN (RNDIS/ECM/NCM/EEM/Huawei-NCM/QMI/MBIM, auto usbwan)
+  - OpenClash 0.47.156 + luci-compat (core install helper included)
+  - TurboACC (fullcone NAT1 + software flow offloading + BBR)
+  - luci-theme-7dollar 1.0.20 (first boot auto select)
+  - Chinese LuCI / HTTPS / ttyd
+  - management IP 192.168.31.1
+
+Sizes:
+  sysupgrade : 20,440,192 B (19.49 MiB)
+  rootfs0    : 18,612,224 B
+  kernel1    : 3,293,557 B
+  initramfs  : 19,845,507 B
+  NAND limit : 127,401,984 B (121.5 MiB)
+
+Verification: PASS=67 FAIL=0
+
+SHA256:
+  0c5b31f1dfbc6720271a980dd731352743c5357bc65f93a99ec2f0775b683710  squashfs-sysupgrade.bin
+  7299c48145e6448aa0dddfeb3209fc59b0c30827cd09104d8cf6231dde2585fa  squashfs-rootfs0.bin
+  ecc4852e120baed98385320ff0dba8cd87b9049a6c5a06446dbd498ed86882df  squashfs-kernel1.bin
+  75490aabe97b58aba0b812c510efa802f4b7f34642f429ef070c6053817f22b6  initramfs-kernel.bin
+  929d6ac9263926a05c1733250615e2232d64fb2b270527729ae9d1a0e3c1fcc0  manifest
+
+Defaults:
+  LAN        : 192.168.31.1
+  SSH        : root / r3g2026!
+  2.4G       : Xiaomi_R3G / r3g2026wifi
+  5G         : Xiaomi_R3G_5G / r3g2026wifi5
+
+Notes:
+  - R3G/MT7621 has no CPU temperature sensor (no /sys/class/thermal).
+  - OpenClash core is not bundled; run `openclash-core-install` once.
+  - Keep `luci-compat` installed if OpenClash is upgraded to 0.48.x.
+  - Official kmods do not match this kernel's vermagic; do not install them.
