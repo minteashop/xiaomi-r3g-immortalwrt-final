@@ -74,6 +74,7 @@ uci get 3ginfo.@3ginfo[0].network         # usbwan
 
 本项目在开发过程中使用/参考了以下开源项目，感谢作者与社区：
 
+- [ImmortalWrt](https://github.com/immortalwrt/immortalwrt) — 固件源码与基础系统
 - [luci-theme-7dollar](https://github.com/itsmaiGe/luci-theme-7dollar) — LuCI 7Dollar 主题
 - [OpenClash](https://github.com/vernesong/OpenClash) — OpenClash
 - [turboacc](https://github.com/mufeng05/turboacc) — TurboACC（流卸载 / FullCone NAT / BBR）
