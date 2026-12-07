@@ -1,11 +1,11 @@
-R3G Final Firmware Build (r3)
+R3G Final Firmware Build (r4)
 ============================
-Build date : 2026-12-07 08:21 CST
+Build date : 2026-12-07 08:53 CST
 Source     : ImmortalWrt v24.10.6 (5fa11a1) / kernel 6.6.133
 Target     : ramips/mt7621 / xiaomi_mi-router-3g
 Packages   : 261
-r3g-firmware: 24.10.6-r3
-Firmware   : ImmortalWrt 24.10.6 final r3
+r3g-firmware: 24.10.6-r4
+Firmware   : ImmortalWrt 24.10.6 final r4
 
 Features:
   - 4G module (option / AT / 3ginfo-lite)
@@ -15,6 +15,7 @@ Features:
   - TurboACC (fullcone NAT1 + software flow offloading + BBR)
   - luci-theme-7dollar 1.0.20 (first boot auto select)
   - r3g-netgate: boot-time upstream readiness gate (waits for WAN/4G before OpenClash starts)
+  - r3g-openclash-tune: fix false-positive access check (connect-timeout 3 -> 8)
   - Chinese LuCI / HTTPS / ttyd
   - management IP 192.168.31.1
 
@@ -22,16 +23,16 @@ Sizes:
   sysupgrade : 20,440,192 B (19.49 MiB)
   rootfs0    : 18,612,224 B
   kernel1    : 3,293,557 B
-  initramfs  : 19,846,900 B
+  initramfs  : 19,848,572 B
   NAND limit : 127,401,984 B (121.5 MiB)
 
-Verification: PASS=72 FAIL=0
+Verification: PASS=75 FAIL=0
 
 SHA256:
-  c60d6719ec41b533bfae5679d113cfae92172dfcf700fd64d170fe1cfcebb330  squashfs-sysupgrade.bin
-  6df1394fb7ff823305ec72e4621c5e30f962ba9d6c928a94c98821028bf9ac72  squashfs-rootfs0.bin
+  f266cb527cea72b420105bb7f49d0e58edde80b0d604ea127c1746b866376da4  squashfs-sysupgrade.bin
+  01a96bd9f49c14ce22728464c1edad1709e45b67cf0cbc3bfa1974bf1153ace5  squashfs-rootfs0.bin
   ecc4852e120baed98385320ff0dba8cd87b9049a6c5a06446dbd498ed86882df  squashfs-kernel1.bin
-  aafded9093c6fa29ba2bf71c07fc4298bdb9bbda5d5983eaf0312f247d313a1c  initramfs-kernel.bin
+  787950aea50a73c893c6a74be4f02fee3f059caea65b94924550d6e83913f09a  initramfs-kernel.bin
 
 Defaults:
   LAN        : 192.168.31.1
@@ -44,4 +45,5 @@ Notes:
   - OpenClash core is not bundled; run `openclash-core-install` once.
   - Keep `luci-compat` installed if OpenClash is upgraded to 0.48.x.
   - Official kmods do not match this kernel's vermagic; do not install them.
-  - r3g-netgate config: /etc/config/r3 (timeout / check_ip / check_dns / interfaces)
+  - r3g-netgate config: /etc/config/r3g (timeout / check_ip / check_dns / interfaces)
+  - OpenClash access check uses --connect-timeout 8 on this build (patched at boot)
