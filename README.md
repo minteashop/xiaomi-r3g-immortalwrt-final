@@ -2,6 +2,13 @@
 
 最终版：`r3g-firmware 24.10.6-r4`，内核 6.6.133，目标 `ramips/mt7621` / `xiaomi_mi-router-3g`。
 
+## 下载
+
+固件二进制只放在 Releases，仓库根目录仅保留说明与配置：
+
+- 最新版：https://github.com/minteashop/xiaomi-r3g-immortalwrt-final/releases/latest
+- r4：https://github.com/minteashop/xiaomi-r3g-immortalwrt-final/releases/tag/v24.10.6-r4
+
 ## 固件文件
 
 - `immortalwrt-...-squashfs-sysupgrade.bin`：20,440,192 字节（19.49 MiB），OpenWrt 内升级首选
