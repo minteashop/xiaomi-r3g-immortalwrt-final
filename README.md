@@ -1,6 +1,6 @@
-# 小米 R3G 最终版固件（ImmortalWrt 24.10.6）
+# 小米 R3G 最终版固件（ImmortalWrt 24.10.6 / r3g-firmware 24.10.6-r3）
 
-最终版：`r3g-firmware 24.10.6-r2`，内核 6.6.133，目标 `ramips/mt7621` / `xiaomi_mi-router-3g`。
+最终版：`r3g-firmware 24.10.6-r3`，内核 6.6.133，目标 `ramips/mt7621` / `xiaomi_mi-router-3g`。
 
 ## 固件文件
 
@@ -24,10 +24,42 @@
 
 - 4G 模块（option / AT / 3ginfo-lite）
 - 4G 转 USB 上网（RNDIS / ECM / NCM / EEM / Huawei-NCM / QMI / MBIM，自动 usbwan）
+- ZTE 19d2:0548 虚拟光驱模式自动 eject 到 19d2:0581
 - OpenClash 0.47.156（首次执行 `openclash-core-install` 下载内核）
 - TurboACC：fullcone NAT1 + 软件 flow offloading + BBR
 - luci-theme-7dollar 1.0.20（首启自动启用）
 - 中文 LuCI / HTTPS / ttyd
+- **r3g-netgate**：开机先等上游（4G / 有线）拿到地址，再让 OpenClash 启动，避免节点误选导致断网
+
+## 开机闸门（r3g-netgate）
+
+配置在 `/etc/config/r3g`：
+
+```sh
+config netgate 'netgate'
+	option enabled '1'          # 是否启用
+	option timeout '180'         # 最长等待秒数
+	option check_ip '223.5.5.5'  # 连通性判定 IP
+	option check_dns 'www.baidu.com'   # 连通性判定域名
+	option interfaces 'usbwan wan'     # 候选出口
+```
+
+工作方式：
+
+1. `S95r3g-netgate` 在 OpenClash（`S99openclash`）之前运行；
+2. 4G 模块若停在 `19d2:0548` 虚拟光驱模式，先 eject 切到 `0581`；
+3. 周期性 `ifup` 候选出口（已 up 的不动，避免无谓的 DHCP 重取）；
+4. 判定「有默认路由 且（ping 通 IP 或 DNS 能解析）」；
+5. 就绪后放行 → OpenClash 才开始启动；超时（默认 180s）则 fail-open 放行，不卡开机；
+6. 上游晚到时，后台观察并在必要时补启动 OpenClash。
+
+查看状态：
+
+```sh
+logread | grep r3g-netgate
+cat /tmp/r3g-netgate.status
+cat /tmp/r3g-netgate.log
+```
 
 ## 刷机
 
@@ -69,6 +101,7 @@ uci get 3ginfo.@3ginfo[0].network         # usbwan
 - dnsmasq-full 升级时的 `resolve_conffiles` / `-opkg` 提示是 opkg 保护本机配置，不是失败。
 - R3G 的 MT7621 没有温度传感器，LuCI 不显示 CPU 温度是正常的。
 - 官方 kmod 与本内核 vermagic 不匹配，不要在线安装 kmod。
+- OpenClash 运行中不要执行 `fw4 reload` / `/etc/init.d/firewall reload`：OpenClash 的看门狗检测到防火墙被外部改动会自停并把 `enable` 置 0。
 
 ## 致谢
 
