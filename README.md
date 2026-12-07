@@ -1,6 +1,6 @@
-# 小米 R3G 最终版固件（ImmortalWrt 24.10.6 / r3g-firmware 24.10.6-r3）
+# 小米 R3G 最终版固件（ImmortalWrt 24.10.6 / r3g-firmware 24.10.6-r4）
 
-最终版：`r3g-firmware 24.10.6-r3`，内核 6.6.133，目标 `ramips/mt7621` / `xiaomi_mi-router-3g`。
+最终版：`r3g-firmware 24.10.6-r4`，内核 6.6.133，目标 `ramips/mt7621` / `xiaomi_mi-router-3g`。
 
 ## 固件文件
 
@@ -30,6 +30,7 @@
 - luci-theme-7dollar 1.0.20（首启自动启用）
 - 中文 LuCI / HTTPS / ttyd
 - **r3g-netgate**：开机先等上游（4G / 有线）拿到地址，再让 OpenClash 启动，避免节点误选导致断网
+- **r3g-openclash-tune**：修正 OpenClash「访问检查」在慢速链路上的误报（`--connect-timeout 3` → `8`）
 
 ## 开机闸门（r3g-netgate）
 
@@ -102,6 +103,7 @@ uci get 3ginfo.@3ginfo[0].network         # usbwan
 - R3G 的 MT7621 没有温度传感器，LuCI 不显示 CPU 温度是正常的。
 - 官方 kmod 与本内核 vermagic 不匹配，不要在线安装 kmod。
 - OpenClash 运行中不要执行 `fw4 reload` / `/etc/init.d/firewall reload`：OpenClash 的看门狗检测到防火墙被外部改动会自停并把 `enable` 置 0。
+- OpenClash 升级/重装后，`r3g-openclash-tune` 会在下次开机自动重新打上访问检查修正；也可手动执行 `/etc/init.d/r3g-openclash-tune start`。
 
 ## 致谢
 
